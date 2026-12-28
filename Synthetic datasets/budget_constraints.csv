@@ -1,0 +1,7 @@
+org_id,organization_name,total_budget_inr,allocated_budget_inr,remaining_budget_inr,max_food_spend_inr,max_water_spend_inr,max_medical_spend_inr,max_shelter_spend_inr,max_transport_spend_inr,emergency_reserve_pct
+ORG-01,NDRF Rapid Relief,11461940,2792104,8669836,2600950,2167459,2167459,1040380,693586,10.5
+ORG-02,Indian Red Cross Society,2945141,730479,2214662,664398,553665,553665,265759,177172,10.0
+ORG-03,SEEDS India,2661736,883905,1777831,533349,444457,444457,213339,142226,16.6
+ORG-04,Goonj Disaster Response,7289997,2159502,5130495,1539148,1282623,1282623,615659,410439,10.0
+ORG-05,Doctors Without Borders (MSF),4822634,1029983,3792651,1137795,948162,948162,455118,303412,18.7
+ORG-06,Oxfam WASH Humanitarian,8901965,1830809,7071156,2121346,1767789,1767789,848538,565692,15.3

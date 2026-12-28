@@ -1,0 +1,41 @@
+vehicle_id,centre_id,vehicle_type,capacity_kg,cost_per_km_inr,max_range_km,availability_status,flood_terrain_capable
+VEH-001,DC-01,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-002,DC-01,4x4 Pickup,1800,24.0,280,In Transit,True
+VEH-003,DC-01,Medical Van,1200,30.0,320,Available,True
+VEH-004,DC-01,Rescue Boat,1500,55.0,90,Available,True
+VEH-005,DC-02,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-006,DC-02,4x4 Pickup,1800,24.0,280,Available,True
+VEH-007,DC-02,Medical Van,1200,30.0,320,In Transit,True
+VEH-008,DC-02,Rescue Boat,1500,55.0,90,Available,True
+VEH-009,DC-03,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-010,DC-03,4x4 Pickup,1800,24.0,280,Available,True
+VEH-011,DC-03,Medical Van,1200,30.0,320,Maintenance,True
+VEH-012,DC-03,Rescue Boat,1500,55.0,90,Available,True
+VEH-013,DC-04,Heavy Relief Truck,10000,48.0,450,In Transit,False
+VEH-014,DC-04,4x4 Pickup,1800,24.0,280,In Transit,True
+VEH-015,DC-04,Medical Van,1200,30.0,320,Available,True
+VEH-016,DC-04,Rescue Boat,1500,55.0,90,In Transit,True
+VEH-017,DC-05,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-018,DC-05,4x4 Pickup,1800,24.0,280,Available,True
+VEH-019,DC-05,Medical Van,1200,30.0,320,Available,True
+VEH-020,DC-05,Rescue Boat,1500,55.0,90,Available,True
+VEH-021,DC-06,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-022,DC-06,4x4 Pickup,1800,24.0,280,Available,True
+VEH-023,DC-06,Medical Van,1200,30.0,320,Available,True
+VEH-024,DC-06,Rescue Boat,1500,55.0,90,Available,True
+VEH-025,DC-07,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-026,DC-07,4x4 Pickup,1800,24.0,280,Available,True
+VEH-027,DC-07,Medical Van,1200,30.0,320,Available,True
+VEH-028,DC-07,Rescue Boat,1500,55.0,90,Maintenance,True
+VEH-029,DC-08,Heavy Relief Truck,10000,48.0,450,Maintenance,False
+VEH-030,DC-08,4x4 Pickup,1800,24.0,280,Available,True
+VEH-031,DC-08,Medical Van,1200,30.0,320,Available,True
+VEH-032,DC-08,Rescue Boat,1500,55.0,90,Available,True
+VEH-033,DC-09,Heavy Relief Truck,10000,48.0,450,In Transit,False
+VEH-034,DC-09,4x4 Pickup,1800,24.0,280,Available,True
+VEH-035,DC-09,Medical Van,1200,30.0,320,In Transit,True
+VEH-036,DC-09,Rescue Boat,1500,55.0,90,Available,True
+VEH-037,DC-10,Heavy Relief Truck,10000,48.0,450,Available,False
+VEH-038,DC-10,4x4 Pickup,1800,24.0,280,In Transit,True
+VEH-039,DC-10,Medical Van,1200,30.0,320,Available,True
+VEH-040,DC-10,Rescue Boat,1500,55.0,90,In Transit,True

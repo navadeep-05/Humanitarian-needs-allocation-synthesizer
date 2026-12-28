@@ -1,0 +1,21 @@
+region_id,state,district,village,latitude,longitude,total_requests,total_population,vulnerable_population,total_water_liters_needed,total_food_kits_needed,total_medical_kits_needed,total_shelter_kits_needed,avg_urgency_score,critical_requests_count,priority_rank
+REG-001,Uttar Pradesh,Gorakhpur,Campierganj,26.948,83.2693,19,113,43,6779.3,124,12,4,70.58,4,1
+REG-002,Assam,Barpeta,Howly,26.4298,90.9675,24,118,40,5994.0,131,22,14,69.25,5,2
+REG-003,Kerala,Alappuzha,Kuttanad,9.4198,76.4512,40,189,69,8480.3,223,33,25,68.49,10,3
+REG-004,Bihar,Supaul,Triveniganj,26.1345,86.8763,22,114,37,6016.5,131,16,12,67.9,4,4
+REG-005,Assam,Dhemaji,Silapathar,27.6123,94.7179,13,68,33,2596.5,90,10,7,67.52,5,5
+REG-006,Odisha,Puri,Gop,19.9917,86.0103,35,198,76,10716.8,276,29,20,66.65,12,6
+REG-007,Assam,Barpeta,Sarthebari,26.3719,91.2085,22,127,41,5771.1,160,17,14,66.62,5,7
+REG-008,Uttarakhand,Chamoli,Joshimath,30.5531,79.5604,26,127,49,6097.3,164,21,17,66.51,8,8
+REG-009,Bihar,Darbhanga,Benipur,26.0701,86.1434,29,152,44,7719.7,190,23,16,65.82,6,9
+REG-010,Assam,Dhemaji,Jonai,27.7674,95.1588,28,141,67,6831.0,174,24,18,65.76,6,10
+REG-011,West Bengal,Jalpaiguri,Malbazar,26.8619,88.7384,24,117,45,6731.9,123,17,11,65.74,5,11
+REG-012,Kerala,Alappuzha,Chengannur,9.3242,76.6082,19,103,36,4553.8,132,18,10,65.63,5,12
+REG-013,Kerala,Wayanad,Meppadi,11.5509,76.1284,27,137,58,6927.8,175,19,14,65.43,4,13
+REG-014,Maharashtra,Kolhapur,Shirol,16.7257,74.5992,21,98,34,4893.6,139,15,10,64.77,5,14
+REG-015,Odisha,Kendrapara,Rajnagar,20.5606,86.6793,21,101,29,4698.0,128,14,10,64.43,6,15
+REG-016,Bihar,Darbhanga,Biraul,25.9149,86.1942,21,104,43,4547.2,149,12,12,63.53,4,16
+REG-017,Kerala,Wayanad,Vythiri,11.5492,76.0172,25,117,32,5411.2,142,17,7,63.22,4,17
+REG-018,Bihar,Supaul,Nirmali,26.3109,86.5811,26,117,41,5845.5,157,17,12,62.01,5,18
+REG-019,Odisha,Puri,Kakatpur,20.0029,86.1926,27,147,35,6560.8,160,14,14,61.74,5,19
+REG-020,Uttar Pradesh,Bahraich,Nanpara,27.8562,81.4996,31,146,46,6041.1,201,19,20,59.59,5,20

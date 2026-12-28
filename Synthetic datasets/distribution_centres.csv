@@ -1,0 +1,11 @@
+centre_id,centre_name,centre_type,state,district,latitude,longitude,storage_capacity_tons,current_utilization_pct,cold_chain_available,operational_status
+DC-01,Guwahati Central Relief Hub,State Warehouse,Assam,Kamrup,26.14,91.73,327,77.1,True,Limited Access
+DC-02,Dibrugarh Forward Staging Base,Forward Staging Base,Assam,Dibrugarh,27.47,94.91,298,70.9,True,Operational
+DC-03,Patna State Disaster Warehouse,State Warehouse,Bihar,Patna,25.59,85.13,281,53.7,True,Limited Access
+DC-04,Darbhanga District Relief Hub,District Relief Hub,Bihar,Darbhanga,26.15,85.89,387,45.8,False,Operational
+DC-05,Kochi Coastal Logistics Base,State Warehouse,Kerala,Ernakulam,9.93,76.26,629,45.6,True,Operational
+DC-06,Kozhikode Hill Relief Hub,District Relief Hub,Kerala,Kozhikode,11.25,75.78,885,40.7,False,Operational
+DC-07,Bhubaneswar Cyclone & Flood Hub,State Warehouse,Odisha,Khordha,20.29,85.82,192,60.8,True,Operational
+DC-08,Gorakhpur Purvanchal Staging Base,District Relief Hub,Uttar Pradesh,Gorakhpur,26.76,83.37,561,42.9,True,Operational
+DC-09,Siliguri North Bengal Hub,District Relief Hub,West Bengal,Darjeeling,26.72,88.39,475,78.3,True,Operational
+DC-10,Kolhapur Western Relief Base,District Relief Hub,Maharashtra,Kolhapur,16.7,74.24,258,51.8,True,Operational

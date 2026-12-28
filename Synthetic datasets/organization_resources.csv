@@ -1,0 +1,7 @@
+org_id,organization_name,org_type,operational_states,water_liters_available,food_kits_available,medical_kits_available,shelter_kits_available,personnel_count,response_time_hours
+ORG-01,NDRF Rapid Relief,Government Agency,"Assam, Bihar, Uttar Pradesh, Uttarakhand",51392,1594,150,457,77,13
+ORG-02,Indian Red Cross Society,National NGO,"Assam, Bihar, Odisha, West Bengal",90961,2165,191,938,148,8
+ORG-03,SEEDS India,National NGO,"Kerala, Maharashtra, Odisha, Uttarakhand",52893,2117,164,312,54,10
+ORG-04,Goonj Disaster Response,National NGO,"Bihar, Uttar Pradesh, West Bengal, Assam",88998,2736,245,330,111,15
+ORG-05,Doctors Without Borders (MSF),International NGO,"Assam, Bihar, Kerala, Maharashtra",55402,1925,139,238,193,22
+ORG-06,Oxfam WASH Humanitarian,International NGO,"Odisha, West Bengal, Kerala, Bihar",30659,1916,173,787,217,12

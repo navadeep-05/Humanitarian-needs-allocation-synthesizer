@@ -1,0 +1,81 @@
+inventory_id,centre_id,org_id,state,resource_type,available_quantity,unit,unit_cost_inr,expiry_days
+INV-001,DC-01,ORG-03,Assam,water_liters,37995,liters,5.0,180
+INV-002,DC-01,ORG-03,Assam,food_kits,671,kits,450.0,90
+INV-003,DC-01,ORG-03,Assam,medical_kits,260,kits,3200.0,365
+INV-004,DC-01,ORG-03,Assam,shelter_kits,661,kits,1800.0,720
+INV-005,DC-01,ORG-06,Assam,water_liters,21191,liters,5.0,180
+INV-006,DC-01,ORG-06,Assam,food_kits,53,kits,450.0,90
+INV-007,DC-01,ORG-06,Assam,medical_kits,616,kits,3200.0,365
+INV-008,DC-01,ORG-06,Assam,shelter_kits,674,kits,1800.0,720
+INV-009,DC-02,ORG-01,Assam,water_liters,22429,liters,5.0,180
+INV-010,DC-02,ORG-01,Assam,food_kits,316,kits,450.0,90
+INV-011,DC-02,ORG-01,Assam,medical_kits,128,kits,3200.0,365
+INV-012,DC-02,ORG-01,Assam,shelter_kits,796,kits,1800.0,720
+INV-013,DC-02,ORG-05,Assam,water_liters,8723,liters,5.0,180
+INV-014,DC-02,ORG-05,Assam,food_kits,462,kits,450.0,90
+INV-015,DC-02,ORG-05,Assam,medical_kits,51,kits,3200.0,365
+INV-016,DC-02,ORG-05,Assam,shelter_kits,563,kits,1800.0,720
+INV-017,DC-03,ORG-04,Bihar,water_liters,28590,liters,5.0,180
+INV-018,DC-03,ORG-04,Bihar,food_kits,500,kits,450.0,90
+INV-019,DC-03,ORG-04,Bihar,medical_kits,669,kits,3200.0,365
+INV-020,DC-03,ORG-04,Bihar,shelter_kits,780,kits,1800.0,720
+INV-021,DC-03,ORG-06,Bihar,water_liters,35578,liters,5.0,180
+INV-022,DC-03,ORG-06,Bihar,food_kits,215,kits,450.0,90
+INV-023,DC-03,ORG-06,Bihar,medical_kits,468,kits,3200.0,365
+INV-024,DC-03,ORG-06,Bihar,shelter_kits,662,kits,1800.0,720
+INV-025,DC-04,ORG-05,Bihar,water_liters,29606,liters,5.0,180
+INV-026,DC-04,ORG-05,Bihar,food_kits,57,kits,450.0,90
+INV-027,DC-04,ORG-05,Bihar,medical_kits,706,kits,3200.0,365
+INV-028,DC-04,ORG-05,Bihar,shelter_kits,506,kits,1800.0,720
+INV-029,DC-04,ORG-06,Bihar,water_liters,31779,liters,5.0,180
+INV-030,DC-04,ORG-06,Bihar,food_kits,667,kits,450.0,90
+INV-031,DC-04,ORG-06,Bihar,medical_kits,206,kits,3200.0,365
+INV-032,DC-04,ORG-06,Bihar,shelter_kits,382,kits,1800.0,720
+INV-033,DC-05,ORG-06,Kerala,water_liters,13270,liters,5.0,180
+INV-034,DC-05,ORG-06,Kerala,food_kits,665,kits,450.0,90
+INV-035,DC-05,ORG-06,Kerala,medical_kits,258,kits,3200.0,365
+INV-036,DC-05,ORG-06,Kerala,shelter_kits,477,kits,1800.0,720
+INV-037,DC-05,ORG-01,Kerala,water_liters,24319,liters,5.0,180
+INV-038,DC-05,ORG-01,Kerala,food_kits,561,kits,450.0,90
+INV-039,DC-05,ORG-01,Kerala,medical_kits,675,kits,3200.0,365
+INV-040,DC-05,ORG-01,Kerala,shelter_kits,305,kits,1800.0,720
+INV-041,DC-06,ORG-06,Kerala,water_liters,21530,liters,5.0,180
+INV-042,DC-06,ORG-06,Kerala,food_kits,505,kits,450.0,90
+INV-043,DC-06,ORG-06,Kerala,medical_kits,610,kits,3200.0,365
+INV-044,DC-06,ORG-06,Kerala,shelter_kits,612,kits,1800.0,720
+INV-045,DC-06,ORG-04,Kerala,water_liters,18878,liters,5.0,180
+INV-046,DC-06,ORG-04,Kerala,food_kits,751,kits,450.0,90
+INV-047,DC-06,ORG-04,Kerala,medical_kits,103,kits,3200.0,365
+INV-048,DC-06,ORG-04,Kerala,shelter_kits,128,kits,1800.0,720
+INV-049,DC-07,ORG-03,Odisha,water_liters,37644,liters,5.0,180
+INV-050,DC-07,ORG-03,Odisha,food_kits,176,kits,450.0,90
+INV-051,DC-07,ORG-03,Odisha,medical_kits,497,kits,3200.0,365
+INV-052,DC-07,ORG-03,Odisha,shelter_kits,657,kits,1800.0,720
+INV-053,DC-07,ORG-06,Odisha,water_liters,32534,liters,5.0,180
+INV-054,DC-07,ORG-06,Odisha,food_kits,761,kits,450.0,90
+INV-055,DC-07,ORG-06,Odisha,medical_kits,80,kits,3200.0,365
+INV-056,DC-07,ORG-06,Odisha,shelter_kits,349,kits,1800.0,720
+INV-057,DC-08,ORG-04,Uttar Pradesh,water_liters,30276,liters,5.0,180
+INV-058,DC-08,ORG-04,Uttar Pradesh,food_kits,513,kits,450.0,90
+INV-059,DC-08,ORG-04,Uttar Pradesh,medical_kits,465,kits,3200.0,365
+INV-060,DC-08,ORG-04,Uttar Pradesh,shelter_kits,273,kits,1800.0,720
+INV-061,DC-08,ORG-05,Uttar Pradesh,water_liters,11407,liters,5.0,180
+INV-062,DC-08,ORG-05,Uttar Pradesh,food_kits,368,kits,450.0,90
+INV-063,DC-08,ORG-05,Uttar Pradesh,medical_kits,237,kits,3200.0,365
+INV-064,DC-08,ORG-05,Uttar Pradesh,shelter_kits,461,kits,1800.0,720
+INV-065,DC-09,ORG-05,West Bengal,water_liters,25681,liters,5.0,180
+INV-066,DC-09,ORG-05,West Bengal,food_kits,483,kits,450.0,90
+INV-067,DC-09,ORG-05,West Bengal,medical_kits,71,kits,3200.0,365
+INV-068,DC-09,ORG-05,West Bengal,shelter_kits,529,kits,1800.0,720
+INV-069,DC-09,ORG-02,West Bengal,water_liters,22063,liters,5.0,180
+INV-070,DC-09,ORG-02,West Bengal,food_kits,134,kits,450.0,90
+INV-071,DC-09,ORG-02,West Bengal,medical_kits,202,kits,3200.0,365
+INV-072,DC-09,ORG-02,West Bengal,shelter_kits,633,kits,1800.0,720
+INV-073,DC-10,ORG-02,Maharashtra,water_liters,24247,liters,5.0,180
+INV-074,DC-10,ORG-02,Maharashtra,food_kits,782,kits,450.0,90
+INV-075,DC-10,ORG-02,Maharashtra,medical_kits,176,kits,3200.0,365
+INV-076,DC-10,ORG-02,Maharashtra,shelter_kits,267,kits,1800.0,720
+INV-077,DC-10,ORG-01,Maharashtra,water_liters,37762,liters,5.0,180
+INV-078,DC-10,ORG-01,Maharashtra,food_kits,173,kits,450.0,90
+INV-079,DC-10,ORG-01,Maharashtra,medical_kits,541,kits,3200.0,365
+INV-080,DC-10,ORG-01,Maharashtra,shelter_kits,206,kits,1800.0,720
