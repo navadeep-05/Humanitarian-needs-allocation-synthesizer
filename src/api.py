@@ -208,3 +208,15 @@ def run_workflow(payload: WorkflowRunRequest) -> RevisedPipelineOutput:
         equity_weight=payload.equity_weight,
         llm_provider=payload.llm_provider,
     )
+
+
+# --- Serve built React + Vite frontend in production (Render) ---
+_FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if _FRONTEND_DIST.exists():
+    _ASSETS_DIR = _FRONTEND_DIST / "assets"
+    if _ASSETS_DIR.exists():
+        app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
+
+    @app.get("/")
+    def serve_spa() -> FileResponse:
+        return FileResponse(str(_FRONTEND_DIST / "index.html"))
