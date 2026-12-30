@@ -188,33 +188,36 @@ def reset_submitted_needs() -> Dict[str, str]:
 @app.post("/api/v1/workflow/run", response_model=RevisedPipelineOutput)
 def run_workflow(payload: WorkflowRunRequest) -> RevisedPipelineOutput:
     """Run the complete 5-node LangGraph workflow and return priorities, allocations, and explanations."""
-    datasets, _ = load_validated_synthetic_datasets()
-    if payload.new_household_requests:
-        insert_citizen_requests(payload.new_household_requests)
+    try:
+        datasets, _ = load_validated_synthetic_datasets()
+        if payload.new_household_requests:
+            insert_citizen_requests(payload.new_household_requests)
 
-    if not payload.use_synthetic:
-        stored_rows = fetch_all_citizen_requests()
-        if stored_rows:
-            datasets["individual_needs"] = pd.DataFrame(stored_rows)
+        if not payload.use_synthetic:
+            stored_rows = fetch_all_citizen_requests()
+            if stored_rows:
+                datasets["individual_needs"] = pd.DataFrame(stored_rows)
+            else:
+                datasets["individual_needs"] = datasets["individual_needs"].iloc[0:0].copy()
+            requests_to_run = []
         else:
-            datasets["individual_needs"] = datasets["individual_needs"].iloc[0:0].copy()
-        requests_to_run = []
-    else:
-        requests_to_run = payload.new_household_requests
+            requests_to_run = payload.new_household_requests
 
-    rag = get_rag_engine()
-    if rag.is_index_ready() and rag._index is None:
-        rag.load_index()
+        rag = get_rag_engine()
+        if rag.is_index_ready() and rag._index is None:
+            rag.load_index()
 
-    return run_revised_pipeline(
-        synthetic_datasets=datasets,
-        rag_engine=rag,
-        new_household_requests=requests_to_run,
-        states_filter=payload.states_filter,
-        top_n_regions=payload.top_n_regions,
-        equity_weight=payload.equity_weight,
-        llm_provider=payload.llm_provider,
-    )
+        return run_revised_pipeline(
+            synthetic_datasets=datasets,
+            rag_engine=rag,
+            new_household_requests=requests_to_run,
+            states_filter=payload.states_filter,
+            top_n_regions=payload.top_n_regions,
+            equity_weight=payload.equity_weight,
+            llm_provider=payload.llm_provider,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Workflow execution error: {exc}") from exc
 
 
 # --- Serve built React + Vite frontend in production (Render) ---

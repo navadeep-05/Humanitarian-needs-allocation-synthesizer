@@ -145,6 +145,10 @@ export default function App() {
   const [selectedNeeds, setSelectedNeeds] = useState(["Clean Water", "Food Rations"]);
   const [severity, setSeverity] = useState("High");
   const [householdSize, setHouseholdSize] = useState(4);
+  const [waterQty, setWaterQty] = useState(207);
+  const [foodQty, setFoodQty] = useState(6);
+  const [medicalQty, setMedicalQty] = useState(1);
+  const [shelterQty, setShelterQty] = useState(0);
   const [requestText, setRequestText] = useState(
     "Floodwater entered our street. Our family needs clean drinking water, food rations, and basic medical supplies."
   );
@@ -322,6 +326,7 @@ export default function App() {
 
   async function handleSubmitNeeds(e) {
     e.preventDefault();
+    if (running) return;
     setWizardError("");
     if (selectedNeeds.length === 0) {
       setWizardError("Please select at least one required resource.");
@@ -438,9 +443,46 @@ export default function App() {
     setPortalMode("org");
   }
 
+  const animatedEarthBg = (
+    <div className="animated-map-bg" aria-hidden="true">
+      <div className="map-image-layer" />
+      <svg className="map-network-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="routeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#e5b869" stopOpacity="0.15" />
+            <stop offset="50%" stopColor="#f3d79b" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#34d399" stopOpacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path className="supply-arc" d="M 320 260 Q 650 120 1010 355" />
+        <path className="supply-arc delay-1" d="M 730 220 Q 880 230 1010 355" />
+        <path className="supply-arc delay-2" d="M 1010 355 Q 1120 290 1230 265" />
+        <path className="supply-arc delay-3" d="M 1010 355 Q 1130 460 1250 560" />
+        <path className="supply-arc delay-1" d="M 520 510 Q 770 420 1010 355" />
+        {[
+          { cx: 320, cy: 260, cls: "gold" },
+          { cx: 730, cy: 220, cls: "gold" },
+          { cx: 520, cy: 510, cls: "emerald" },
+          { cx: 1010, cy: 355, cls: "gold major" },
+          { cx: 1045, cy: 330, cls: "emerald" },
+          { cx: 995, cy: 395, cls: "emerald" },
+          { cx: 1230, cy: 265, cls: "gold" },
+          { cx: 1250, cy: 560, cls: "emerald" },
+        ].map((n, idx) => (
+          <g key={idx}>
+            <circle className={`map-pulse ${n.cls}`} cx={n.cx} cy={n.cy} r="18" />
+            <circle className={`map-dot ${n.cls}`} cx={n.cx} cy={n.cy} r={n.cls.includes("major") ? 5 : 3.5} />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+
   if (portalMode === "landing") {
     return (
-      <div className="split-portal">
+      <>
+        {animatedEarthBg}
+        <div className="split-portal">
         <div className="split-left">
           <div>
             <div className="split-brand">
@@ -522,6 +564,7 @@ export default function App() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -529,7 +572,9 @@ export default function App() {
     const matchedOrg =
       organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
     return (
-      <div className="layout">
+      <>
+        {animatedEarthBg}
+        <div className="layout">
         <header className="navbar">
           <div>
             <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
@@ -615,46 +660,13 @@ export default function App() {
           </div>
         </section>
       </div>
+      </>
     );
   }
 
   return (
     <>
-      <div className="animated-map-bg" aria-hidden="true">
-        <div className="map-image-layer" />
-        <svg className="map-network-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="routeGold" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#e5b869" stopOpacity="0.15" />
-              <stop offset="50%" stopColor="#f3d79b" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#34d399" stopOpacity="0.2" />
-            </linearGradient>
-          </defs>
-          {/* Animated relief supply arcs */}
-          <path className="supply-arc" d="M 320 260 Q 650 120 1010 355" />
-          <path className="supply-arc delay-1" d="M 730 220 Q 880 230 1010 355" />
-          <path className="supply-arc delay-2" d="M 1010 355 Q 1120 290 1230 265" />
-          <path className="supply-arc delay-3" d="M 1010 355 Q 1130 460 1250 560" />
-          <path className="supply-arc delay-1" d="M 520 510 Q 770 420 1010 355" />
-
-          {/* Pulsing relief hub nodes */}
-          {[
-            { cx: 320, cy: 260, cls: "gold" },
-            { cx: 730, cy: 220, cls: "gold" },
-            { cx: 520, cy: 510, cls: "emerald" },
-            { cx: 1010, cy: 355, cls: "gold major" },
-            { cx: 1045, cy: 330, cls: "emerald" },
-            { cx: 995, cy: 395, cls: "emerald" },
-            { cx: 1230, cy: 265, cls: "gold" },
-            { cx: 1250, cy: 560, cls: "emerald" },
-          ].map((n, idx) => (
-            <g key={idx}>
-              <circle className={`map-pulse ${n.cls}`} cx={n.cx} cy={n.cy} r="18" />
-              <circle className={`map-dot ${n.cls}`} cx={n.cx} cy={n.cy} r={n.cls.includes("major") ? 5 : 3.5} />
-            </g>
-          ))}
-        </svg>
-      </div>
+      {animatedEarthBg}
       <div className="layout">
         <div className="nav-tabs" id="main-tabs">
           <button className={`nav-tab ${activeTab === "home" ? "active" : ""}`} onClick={() => setActiveTab("home")}>
@@ -1028,12 +1040,24 @@ export default function App() {
               </div>
 
               <div style={{ padding: "0.85rem 1rem", marginBottom: "1rem", background: "var(--glass-soft)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "0.84rem" }}>
-                <strong style={{ color: "var(--primary)" }}>Estimated Required Quantities (3-Day Sphere Standard for {householdSize} {householdSize === 1 ? "person" : "people"}):</strong>
-                <div style={{ marginTop: "0.35rem", color: "var(--muted)" }}>
-                  Water: <strong>{selectedNeeds.includes("Clean Water") ? `${Math.round(householdSize * 15 * 3 * 1.15)} L` : "0 L"}</strong> •{" "}
-                  Food: <strong>{selectedNeeds.includes("Food Rations") ? `${Math.ceil(householdSize * 0.5 * 3)} kits` : "0 kits"}</strong> •{" "}
-                  Medical: <strong>{selectedNeeds.includes("Medical Aid") ? "1 kit" : "0 kits"}</strong> •{" "}
-                  Shelter: <strong>{selectedNeeds.includes("Emergency Shelter") ? "1 kit" : "0 kits"}</strong>
+                <strong style={{ color: "var(--primary)" }}>Enter / Adjust Estimated Required Quantities (for {householdSize} {householdSize === 1 ? "person" : "people"}):</strong>
+                <div className="grid-4" style={{ marginTop: "0.6rem" }}>
+                  <div>
+                    <label>Water (Liters)</label>
+                    <input type="number" min={0} value={waterQty} onChange={(e) => setWaterQty(Number(e.target.value))} />
+                  </div>
+                  <div>
+                    <label>Food (Kits)</label>
+                    <input type="number" min={0} value={foodQty} onChange={(e) => setFoodQty(Number(e.target.value))} />
+                  </div>
+                  <div>
+                    <label>Medical (Kits)</label>
+                    <input type="number" min={0} value={medicalQty} onChange={(e) => setMedicalQty(Number(e.target.value))} />
+                  </div>
+                  <div>
+                    <label>Shelter (Kits)</label>
+                    <input type="number" min={0} value={shelterQty} onChange={(e) => setShelterQty(Number(e.target.value))} />
+                  </div>
                 </div>
               </div>
 
@@ -1206,6 +1230,18 @@ export default function App() {
 
       {activeTab === "coverage" && result && opt && (
         <>
+          <section className="card" style={{ borderColor: "var(--border-strong)" }}>
+            <div className="card-header">
+              <h2>Generative AI & Agentic Synthesis ({(result.used_llm_provider || "fallback").toUpperCase()} Mode)</h2>
+            </div>
+            <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: 0 }}>
+              <strong>Where Generative AI is used:</strong> (1) Extracting structured needs & urgency from your voice/text report, (2) Retrieving & grounding Sphere/NDMA guidelines via FAISS RAG, and (3) Synthesizing the executive brief and plain-language allocation explanations below.
+            </p>
+            <div style={{ padding: "0.85rem 1rem", background: "var(--glass-soft)", borderRadius: "10px", fontSize: "0.85rem", whiteSpace: "pre-wrap" }}>
+              {result.executive_brief}
+            </div>
+          </section>
+
           <div className="kpi-grid">
             <div className="kpi-card"><div className="kpi-label">Regions Covered</div><div className="kpi-val">{opt.regional_allocations.length}</div></div>
             <div className="kpi-card"><div className="kpi-label">Average Aid Coverage</div><div className="kpi-val">{opt.mean_coverage_pct}%</div></div>

@@ -830,7 +830,8 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 }
 
 .split-left {
-  background: #0b1120;
+  background: rgba(11, 17, 32, 0.72);
+  backdrop-filter: blur(14px);
   color: #f8fafc;
   padding: 3rem 3.5rem;
   display: flex;
@@ -899,7 +900,8 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 }
 
 .split-right {
-  background: #f8fafc;
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(14px);
   color: #0f172a;
   padding: 2.5rem 3rem;
   display: flex;

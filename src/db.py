@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import uuid
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -103,7 +104,7 @@ def insert_citizen_requests(raw_requests: List[Dict[str, Any]]) -> int:
     inserted = 0
     try:
         for idx, req in enumerate(raw_requests, start=1):
-            req_id = str(req.get("request_id") or f"REQ-USR-{abs(hash(str(req))) % 10**8:08d}-{idx}")
+            req_id = str(req.get("request_id") or f"REQ-USR-{uuid.uuid4().hex[:8].upper()}-{idx}")
             parsed = parse_household_text_request(
                 text=str(req.get("text", "")),
                 state=str(req.get("state", "Andhra Pradesh")),
