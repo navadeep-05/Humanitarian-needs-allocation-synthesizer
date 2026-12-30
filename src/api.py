@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from src.agent_graph import run_revised_pipeline
 from src.data_loader import _validate_and_clean_df, load_validated_synthetic_datasets
+from src.db import clear_citizen_requests, fetch_all_citizen_requests, insert_citizen_requests
 from src.individual_needs_agent import assess_individual_request
 from src.models import IndividualNeedRecord, RevisedPipelineOutput
 from src.rag_engine import HumanitarianRAGEngine
@@ -179,8 +180,8 @@ async def upload_household_csv(file: UploadFile = File(...)) -> Dict[str, Any]:
 
 @app.delete("/api/v1/needs/reset")
 def reset_submitted_needs() -> Dict[str, str]:
-    """Clear in-memory user-submitted household requests."""
-    _USER_SUBMITTED_REQUESTS.clear()
+    """Clear persisted citizen household requests from the database."""
+    clear_citizen_requests()
     return {"status": "cleared"}
 
 
@@ -189,12 +190,15 @@ def run_workflow(payload: WorkflowRunRequest) -> RevisedPipelineOutput:
     """Run the complete 5-node LangGraph workflow and return priorities, allocations, and explanations."""
     datasets, _ = load_validated_synthetic_datasets()
     if payload.new_household_requests:
-        _USER_SUBMITTED_REQUESTS.extend(payload.new_household_requests)
+        insert_citizen_requests(payload.new_household_requests)
 
     if not payload.use_synthetic:
-        # Start with empty individual_needs and use only persisted user submissions
-        datasets["individual_needs"] = datasets["individual_needs"].iloc[0:0].copy()
-        requests_to_run = list(_USER_SUBMITTED_REQUESTS)
+        stored_rows = fetch_all_citizen_requests()
+        if stored_rows:
+            datasets["individual_needs"] = pd.DataFrame(stored_rows)
+        else:
+            datasets["individual_needs"] = datasets["individual_needs"].iloc[0:0].copy()
+        requests_to_run = []
     else:
         requests_to_run = payload.new_household_requests
 

@@ -1027,6 +1027,16 @@ export default function App() {
                 )}
               </div>
 
+              <div style={{ padding: "0.85rem 1rem", marginBottom: "1rem", background: "var(--glass-soft)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "0.84rem" }}>
+                <strong style={{ color: "var(--primary)" }}>Estimated Required Quantities (3-Day Sphere Standard for {householdSize} {householdSize === 1 ? "person" : "people"}):</strong>
+                <div style={{ marginTop: "0.35rem", color: "var(--muted)" }}>
+                  Water: <strong>{selectedNeeds.includes("Clean Water") ? `${Math.round(householdSize * 15 * 3 * 1.15)} L` : "0 L"}</strong> •{" "}
+                  Food: <strong>{selectedNeeds.includes("Food Rations") ? `${Math.ceil(householdSize * 0.5 * 3)} kits` : "0 kits"}</strong> •{" "}
+                  Medical: <strong>{selectedNeeds.includes("Medical Aid") ? "1 kit" : "0 kits"}</strong> •{" "}
+                  Shelter: <strong>{selectedNeeds.includes("Emergency Shelter") ? "1 kit" : "0 kits"}</strong>
+                </div>
+              </div>
+
               {wizardError && <p style={{ color: "var(--danger)", fontSize: "0.85rem" }}>{wizardError}</p>}
               {error && <p style={{ color: "var(--danger)", fontSize: "0.85rem" }}>{error}</p>}
 
