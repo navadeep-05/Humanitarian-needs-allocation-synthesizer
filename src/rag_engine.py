@@ -137,7 +137,28 @@ class HumanitarianRAGEngine:
         return len(self._metadata)
 
     def retrieve(self, query: str, k: int = TOP_K_RAG) -> List[GuidelineChunk]:
-        """Retrieve top-k relevant guideline chunks for a query."""
+        """Retrieve top-k relevant guideline chunks (FAISS vector search with low-memory fallback)."""
+        if os.getenv("LOW_MEMORY_RAG", "false").lower() == "true":
+            if not self._metadata and self.meta_path.exists():
+                self._metadata = json.loads(self.meta_path.read_text(encoding="utf-8"))
+            terms = [t for t in query.lower().split() if len(t) > 2]
+            scored = []
+            for item in self._metadata:
+                txt = str(item.get("content", "")).lower()
+                hits = sum(txt.count(t) for t in terms)
+                if hits > 0:
+                    scored.append((hits / max(len(terms), 1), item))
+            scored.sort(key=lambda x: x[0], reverse=True)
+            return [
+                GuidelineChunk(
+                    source=str(item["source"]),
+                    page=int(item["page"]),
+                    score=round(min(0.99, float(sc)), 4),
+                    content=str(item["content"]),
+                )
+                for sc, item in scored[:k]
+            ]
+
         if self._index is None or not self._metadata:
             self.load_index()
 

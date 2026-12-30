@@ -11,6 +11,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.9"
+      - key: LOW_MEMORY_RAG
+        value: "true"
       - key: LLM_PROVIDER
         value: "groq"
       - key: GROQ_API_KEY
