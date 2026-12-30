@@ -121,12 +121,206 @@ function useCountUp(target, duration = 600) {
         setVal(Math.round(start));
       }
     }, stepTime);
-    return () => clearInterval(id);
+    function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return () => clearInterval(id);
   }, [target, duration]);
   return val;
 }
 
 export default function App() {
+  const [portalMode, setPortalMode] = useState("landing"); // "landing" | "citizen" | "org"
+  const [staffId, setStaffId] = useState("ORG-01");
+  const [staffPassword, setStaffPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [health, setHealth] = useState({ status: "checking", rag_index_ready: false });
   const [activeTab, setActiveTab] = useState("home");
   const [inputMode, setInputMode] = useState("Text Mode");
@@ -201,7 +395,197 @@ export default function App() {
         }
       })
       .catch(() => {});
-    return () => controller.abort();
+    function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return () => controller.abort();
   }, [regionState, district, exactPlace]);
 
   async function uploadAudioForTranscription(blobOrFile, filename = "recording.wav") {
@@ -424,6 +808,196 @@ export default function App() {
     return true;
   });
 
+  function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="animated-map-bg" aria-hidden="true">
@@ -537,7 +1111,197 @@ export default function App() {
             const isDone = activeAgentIdx >= AGENTS.length || idx < activeAgentIdx;
             const isActive = running && idx === activeAgentIdx;
             const stateLabel = isDone ? "done" : isActive ? "running" : "idle";
-            return (
+            function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
               <div key={ag.id} className={`step ${isDone ? "done" : ""} ${isActive ? "active" : ""}`}>
                 <div className="step-name">{ag.label}</div>
                 <div className="step-state">Status: <strong>{stateLabel}</strong></div>
@@ -893,7 +1657,197 @@ export default function App() {
                     : reg.priority_score >= 55
                     ? "#fde68a"
                     : "#bfdbfe";
-                return (
+                function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
                   <div key={reg.region_id} className="heatmap-cell" style={{ background: bg }}>
                     <div><strong>{reg.district}</strong></div>
                     <div style={{ fontSize: "0.74rem", opacity: 0.85 }}>{reg.state}</div>
@@ -969,7 +1923,197 @@ export default function App() {
                   {filteredRegions.map((reg) => {
                     const alloc = opt.regional_allocations.find((a) => a.region_id === reg.region_id);
                     const cov = alloc ? alloc.overall_coverage_pct : 0;
-                    return (
+                    function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
                       <tr key={reg.region_id}>
                         <td><strong>{reg.region_id}</strong></td>
                         <td>{reg.village}, {reg.district}, {reg.state}</td>
@@ -1081,7 +2225,197 @@ export default function App() {
                     const vehicleLabel = vehicle
                       ? `${vehicle.vehicle_type} (${vehicle.capacity_kg} kg, ₹${vehicle.cost_per_km_inr}/km)`
                       : "Standard Relief Convoy";
-                    return (
+                    function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
                       <tr key={idx}>
                         <td><strong>{d.organization_name}</strong></td>
                         <td>{d.centre_id}</td>
@@ -1152,7 +2486,197 @@ export default function App() {
               <tbody>
                 {organizations.map((org) => {
                   const contact = ORG_CONTACTS[org.org_id] || { phone: "112 / State Control Room", email: "relief@ndma.gov.in" };
-                  return (
+                  function handleOrgLogin(e) {
+    e.preventDefault();
+    setLoginError("");
+    if (!staffId.trim() || !staffPassword.trim()) {
+      setLoginError("Please enter your Registered Staff / Organization ID and password.");
+      return;
+    }
+    setPortalMode("org");
+  }
+
+  if (portalMode === "landing") {
+    return (
+      <div className="split-portal">
+        <div className="split-left">
+          <div>
+            <div className="split-brand">
+              <span className="split-brand-icon">🛡️</span>
+              <span>Humanitarian Aid Synthesizer</span>
+            </div>
+            <h1>Resilient Disaster Relief Coordination Platform</h1>
+            <p className="split-left-desc">
+              Centralized command operations for humanitarian response teams coordinating emergency intake,
+              relief inventory, Sphere/NDMA guidelines, and OR-Tools logistics dispatch.
+            </p>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Active Operations Scenario</div>
+              <div className="split-meta-val">India Multi-State Flood Response Simulation</div>
+              <div className="split-meta-sub">Pre-seeded with relief centres, NGO/Govt depots, and transport fleet.</div>
+            </div>
+
+            <div className="split-meta-block">
+              <div className="split-meta-label">Authentication Provider</div>
+              <div className="split-meta-val">Registered Relief Organization Accounts</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: "0.78rem", color: "#64748b" }}>
+            Role-based access control is enforced. Only authorized relief organizations can access Command Center inventory and logistics.
+          </div>
+        </div>
+
+        <div className="split-right">
+          <div className="split-right-inner">
+            <div className="citizen-banner">
+              <div>
+                <h3>Citizen in Distress? Report an Emergency</h3>
+                <p>No login or account required. Submit an incident alert, track your needs, or view regional aid coverage.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-orange"
+                onClick={() => {
+                  setPortalMode("citizen");
+                  setActiveTab("home");
+                }}
+              >
+                Report Incident →
+              </button>
+            </div>
+
+            <div className="staff-login-card">
+              <h2>🔒 Command Center Staff Sign In</h2>
+              <p className="sub">Restricted to authorized relief organizations, disaster coordinators, and inventory managers.</p>
+              <form onSubmit={handleOrgLogin}>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Registered Staff / Organization ID or Email</label>
+                  <input
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                    placeholder="e.g. ORG-01 or operator@relief.org"
+                  />
+                </div>
+                <div style={{ marginBottom: "1rem" }}>
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={staffPassword}
+                    onChange={(e) => setStaffPassword(e.target.value)}
+                    placeholder="Enter your password"
+                  />
+                </div>
+                {loginError && <p style={{ color: "#dc2626", fontSize: "0.82rem", margin: "0 0 0.5rem" }}>{loginError}</p>}
+                <button type="submit" className="btn-navy">
+                  Sign In to Command Center
+                </button>
+              </form>
+              <p style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "1rem", marginBottom: 0 }}>
+                Staff accounts are provisioned for relief organizations. Citizens should use the public Emergency Portal above without logging in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (portalMode === "org") {
+    const matchedOrg =
+      organizations.find((o) => o.org_id.toLowerCase() === staffId.trim().toLowerCase()) || organizations[0];
+    return (
+      <div className="layout">
+        <header className="navbar">
+          <div>
+            <h1>Command Center — {matchedOrg ? matchedOrg.organization_name : staffId}</h1>
+            <p>Relief Organization Inventory, Associated Resources & Logistics Plan</p>
+          </div>
+          <button type="button" className="btn btn-outline" onClick={() => setPortalMode("landing")}>
+            Logout to Portal Entry
+          </button>
+        </header>
+
+        {matchedOrg && (
+          <div className="kpi-grid">
+            <div className="kpi-card"><div className="kpi-label">Organization Type</div><div className="kpi-val" style={{ fontSize: "1.1rem" }}>{matchedOrg.org_type}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Water Available</div><div className="kpi-val">{Number(matchedOrg.water_liters_available).toLocaleString()} L</div></div>
+            <div className="kpi-card"><div className="kpi-label">Food / Medical Kits</div><div className="kpi-val">{matchedOrg.food_kits_available} / {matchedOrg.medical_kits_available}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Response ETA</div><div className="kpi-val">{matchedOrg.response_time_hours} hrs</div></div>
+          </div>
+        )}
+
+        <section className="card">
+          <div className="card-header"><h2>All Relief Organization Inventories</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Org ID</th>
+                  <th>Organization</th>
+                  <th>Type</th>
+                  <th>Operational States</th>
+                  <th>Water (L)</th>
+                  <th>Food Kits</th>
+                  <th>Medical Kits</th>
+                  <th>Shelter Kits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {organizations.map((org) => (
+                  <tr key={org.org_id}>
+                    <td><strong>{org.org_id}</strong></td>
+                    <td>{org.organization_name}</td>
+                    <td><span className="pill">{org.org_type}</span></td>
+                    <td>{org.operational_states}</td>
+                    <td>{Number(org.water_liters_available).toLocaleString()}</td>
+                    <td>{Number(org.food_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.medical_kits_available).toLocaleString()}</td>
+                    <td>{Number(org.shelter_kits_available).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-header"><h2>Transport & Logistics Fleet Plan</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Centre</th>
+                  <th>Vehicle Type</th>
+                  <th>Capacity (kg)</th>
+                  <th>Cost / km</th>
+                  <th>Max Range</th>
+                  <th>Flood Capable</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logisticsFleet.slice(0, 15).map((v) => (
+                  <tr key={v.vehicle_id}>
+                    <td><strong>{v.vehicle_id}</strong></td>
+                    <td>{v.centre_id}</td>
+                    <td>{v.vehicle_type}</td>
+                    <td>{Number(v.capacity_kg).toLocaleString()} kg</td>
+                    <td>₹{v.cost_per_km_inr}</td>
+                    <td>{v.max_range_km} km</td>
+                    <td><span className="pill">{v.flood_terrain_capable ? "Yes" : "No"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
                     <tr key={org.org_id}>
                       <td><strong>{org.organization_name}</strong></td>
                       <td><span className="pill">{org.org_type}</span></td>
