@@ -10,7 +10,6 @@ from typing import Any, Dict, List, Optional
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import numpy as np
-from pypdf import PdfReader
 
 from src.config import (
     CHUNK_OVERLAP,
@@ -85,6 +84,8 @@ class HumanitarianRAGEngine:
 
     def build_index(self, max_pages_per_pdf: Optional[int] = None) -> int:
         """Extract PDFs, embed chunks, and persist FAISS index + metadata."""
+        from pypdf import PdfReader
+
         pdf_files = sorted(self.pdf_dir.glob("*.pdf"))
         if not pdf_files:
             raise FileNotFoundError(f"No PDF files found in {self.pdf_dir}")
