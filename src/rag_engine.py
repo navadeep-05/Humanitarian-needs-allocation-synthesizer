@@ -11,7 +11,6 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import numpy as np
 from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
 
 from src.config import (
     CHUNK_OVERLAP,
@@ -66,8 +65,10 @@ class HumanitarianRAGEngine:
         self._metadata: List[Dict[str, object]] = []
 
     @property
-    def embedder(self) -> SentenceTransformer:
+    def embedder(self):
         if self._embedder is None:
+            from sentence_transformers import SentenceTransformer
+
             self._embedder = SentenceTransformer(self.model_name)
         return self._embedder
 
@@ -128,6 +129,11 @@ class HumanitarianRAGEngine:
 
     def load_index(self) -> int:
         """Load persisted FAISS index and chunk metadata from disk."""
+        if os.getenv("LOW_MEMORY_RAG", "false").lower() == "true":
+            if not self._metadata and self.meta_path.exists():
+                self._metadata = json.loads(self.meta_path.read_text(encoding="utf-8"))
+            self._index = True
+            return len(self._metadata)
         if not self.is_index_ready():
             return self.build_index()
         import faiss
